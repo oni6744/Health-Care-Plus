@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <!-- Responsive viewport -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0"
+    />
+
+    <!-- Website title -->
+    <title>Health Care Plus | Your Health, Our Priority</title>
+
+    <!-- SEO metadata -->
+    <meta
+      name="description"
+      content="Health Care Plus is a digital healthcare platform for finding doctors, booking appointments, managing medical records and accessing general healthcare information."
+    />
+
+    <meta
+      name="application-name"
+      content="Health Care Plus"
+    />
+
+    <!-- Browser theme -->
+    <meta name="color-scheme" content="light dark" />
+
+    <meta
+      name="theme-color"
+      id="theme-color"
+      content="#f8fafc"
+    />
+
+    <!-- Open Graph metadata -->
+    <meta property="og:type" content="website" />
+
+    <meta
+      property="og:title"
+      content="Health Care Plus | Your Health, Our Priority"
+    />
+
+    <meta
+      property="og:description"
+      content="Find doctors, book appointments and manage your healthcare journey in one convenient place."
+    />
+
+    <meta
+      property="og:site_name"
+      content="Health Care Plus"
+    />
+
+    <!-- Prevent incorrect theme flashing -->
+    <script>
+      (() => {
+        const STORAGE_KEY = 'hcp-theme';
+
+        let theme;
+
+        try {
+          theme = localStorage.getItem(STORAGE_KEY);
+        } catch {
+          theme = null;
+        }
+
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia(
+            '(prefers-color-scheme: dark)'
+          ).matches
+            ? 'dark'
+            : 'light';
+        }
+
+        const root = document.documentElement;
+
+        root.classList.toggle('dark', theme === 'dark');
+
+        root.style.colorScheme = theme;
+
+        const themeColor = document.getElementById('theme-color');
+
+        function updateThemeColor() {
+          const isDark = root.classList.contains('dark');
+
+          themeColor.setAttribute(
+            'content',
+            isDark ? '#020617' : '#f8fafc'
+          );
+        }
+
+        updateThemeColor();
+
+        const observer = new MutationObserver(updateThemeColor);
+
+        observer.observe(root, {
+          attributes: true,
+          attributeFilter: ['class'],
+        });
+      })();
+    </script>
+
+    <!-- Initial background before React loads -->
+    <style>
+      html {
+        background-color: #f8fafc;
+      }
+
+      html.dark {
+        background-color: #020617;
+      }
+
+      body {
+        margin: 0;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- JavaScript disabled message -->
+    <noscript>
+      Please enable JavaScript to use Health Care Plus.
+    </noscript>
+
+    <!-- React application -->
+    <div id="root"></div>
+
+    <!-- Application entry point -->
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
