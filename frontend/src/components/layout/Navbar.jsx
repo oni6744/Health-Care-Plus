@@ -9,35 +9,22 @@ import {
   HeartPulse,
   ArrowUpRight,
   LogIn,
+  Sparkles,
 } from 'lucide-react'
 
 import { useTheme } from '@/hooks/useTheme'
 import { Button } from '@/components/ui/button'
 
 const navigation = [
-  {
-    name: 'Home',
-    path: '/',
-  },
-  {
-    name: 'About Us',
-    path: '/about',
-  },
-  {
-    name: 'Services',
-    path: '/services',
-  },
-  {
-    name: 'Doctors',
-    path: '/doctors',
-  },
-  {
-    name: 'Contact',
-    path: '/contact',
-  },
+  { name: 'Home', path: '/' },
+  { name: 'About Us', path: '/about' },
+  { name: 'Services', path: '/services' },
+  { name: 'Doctors', path: '/doctors' },
+  { name: 'AI Assistant', isAI: true },
+  { name: 'Contact', path: '/contact' },
 ]
 
-function Navbar() {
+export default function Navbar({ onOpenChat }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
@@ -51,7 +38,7 @@ function Navbar() {
     }
 
     function handleResize() {
-      if (window.innerWidth >= 1024) {
+      if (window.innerWidth >= 1280) {
         setMobileMenuOpen(false)
       }
     }
@@ -68,7 +55,6 @@ function Navbar() {
     })
 
     window.addEventListener('resize', handleResize)
-
     document.addEventListener('keydown', handleEscape)
 
     return () => {
@@ -80,6 +66,11 @@ function Navbar() {
 
   function closeMenu() {
     setMobileMenuOpen(false)
+  }
+
+  function handleAIChat() {
+    closeMenu()
+    onOpenChat()
   }
 
   return (
@@ -98,9 +89,9 @@ function Navbar() {
         aria-label="Main navigation"
         className="page-container"
       >
-        <div className="flex h-20 items-center justify-between gap-4">
+        <div className="flex h-20 items-center justify-between gap-3">
 
-          {/* Brand Logo */}
+          {/* Logo */}
 
           <Link
             to="/"
@@ -108,27 +99,21 @@ function Navbar() {
             aria-label="Health Care Plus homepage"
             className="group flex shrink-0 items-center gap-2.5"
           >
-            <div
-              className="
-                relative flex size-11 items-center justify-center
-                rounded-2xl bg-linear-to-br
-                from-teal-500 to-teal-700
-                shadow-lg shadow-teal-600/20
-                transition-transform duration-300
-                motion-safe:group-hover:scale-105
-              "
-            >
+
+            <div className="flex size-11 items-center justify-center rounded-2xl bg-linear-to-br from-teal-500 to-teal-700 shadow-lg shadow-teal-600/20 transition-transform duration-300 motion-safe:group-hover:scale-105">
+
               <HeartPulse
                 size={26}
                 strokeWidth={2}
                 className="text-white"
                 aria-hidden="true"
               />
+
             </div>
 
             <div className="flex flex-col">
 
-              <span className="text-lg font-extrabold tracking-tight text-foreground sm:text-xl">
+              <span className="text-base font-extrabold tracking-tight text-foreground sm:text-xl">
                 Health Care
                 <span className="text-primary"> Plus</span>
               </span>
@@ -138,49 +123,102 @@ function Navbar() {
               </span>
 
             </div>
+
           </Link>
 
           {/* Desktop Navigation */}
 
-          <div className="hidden items-center gap-5 lg:flex xl:gap-8">
+          <div className="hidden items-center gap-6 xl:flex">
 
-            {navigation.map((item) => (
-              <NavLink
-                key={item.path}
-                to={item.path}
-                end={item.path === '/'}
-                className={({ isActive }) =>
-                  `group relative whitespace-nowrap py-2
-                   text-sm font-semibold transition-colors
-                   duration-200
-                   ${
-                     isActive
-                       ? 'text-primary'
-                       : 'text-muted-foreground hover:text-primary'
-                   }`
-                }
-              >
-                {({ isActive }) => (
-                  <>
-                    {item.name}
+            {navigation.map((item) =>
+              item.isAI ? (
 
-                    <span
-                      aria-hidden="true"
-                      className={`
-                        absolute bottom-0 left-0 h-0.5
-                        rounded-full bg-primary
-                        transition-all duration-300
-                        ${
-                          isActive
-                            ? 'w-full'
-                            : 'w-0 group-hover:w-full'
-                        }
-                      `}
-                    />
-                  </>
-                )}
-              </NavLink>
-            ))}
+                <button
+                  key={item.name}
+                  type="button"
+                  onClick={handleAIChat}
+                  aria-haspopup="dialog"
+                  className="
+                    group relative inline-flex
+                    items-center gap-2
+                    whitespace-nowrap rounded-full
+                    border border-teal-200
+                    bg-linear-to-r
+                    from-teal-50 to-cyan-50
+                    px-4 py-2.5
+                    text-sm font-bold
+                    text-teal-800
+                    transition-all duration-300
+                    hover:border-teal-400
+                    hover:shadow-md
+                    hover:shadow-teal-500/15
+                    dark:border-teal-800
+                    dark:from-teal-950
+                    dark:to-cyan-950
+                    dark:text-teal-300
+                    dark:hover:border-teal-500
+                    motion-safe:hover:-translate-y-0.5
+                  "
+                >
+
+                  <Sparkles
+                    size={17}
+                    strokeWidth={2}
+                    aria-hidden="true"
+                    className="
+                      transition-transform duration-300
+                      motion-safe:group-hover:rotate-12
+                      motion-safe:group-hover:scale-110
+                    "
+                  />
+
+                  AI Assistant
+
+                </button>
+
+              ) : (
+
+                <NavLink
+                  key={item.path}
+                  to={item.path}
+                  end={item.path === '/'}
+                  className={({ isActive }) =>
+                    `group relative whitespace-nowrap
+                     py-2 text-sm font-semibold
+                     transition-colors duration-200
+                     ${
+                       isActive
+                         ? 'text-primary'
+                         : 'text-muted-foreground hover:text-primary'
+                     }`
+                  }
+                >
+
+                  {({ isActive }) => (
+                    <>
+                      {item.name}
+
+                      <span
+                        aria-hidden="true"
+                        className={`
+                          absolute bottom-0 left-0
+                          h-0.5 rounded-full
+                          bg-primary transition-all
+                          duration-300
+                          ${
+                            isActive
+                              ? 'w-full'
+                              : 'w-0 group-hover:w-full'
+                          }
+                        `}
+                      />
+                    </>
+                  )}
+
+                </NavLink>
+
+              )
+            )}
 
           </div>
 
@@ -198,21 +236,17 @@ function Navbar() {
                   ? 'Switch to light mode'
                   : 'Switch to dark mode'
               }
-              title={
-                darkMode
-                  ? 'Light Mode'
-                  : 'Dark Mode'
-              }
               className="
-                flex size-10 shrink-0 items-center
-                justify-center rounded-xl
-                border border-border
+                flex size-10 shrink-0
+                items-center justify-center
+                rounded-xl border border-border
                 bg-background text-foreground
                 transition-all duration-300
                 hover:border-primary/40
                 hover:bg-accent
               "
             >
+
               {darkMode ? (
                 <Sun
                   size={19}
@@ -225,11 +259,12 @@ function Navbar() {
                   aria-hidden="true"
                 />
               )}
+
             </button>
 
-            {/* Desktop Login */}
+            {/* Desktop Authentication */}
 
-            <div className="hidden items-center gap-2 lg:flex">
+            <div className="hidden items-center gap-2 xl:flex">
 
               <Button
                 asChild
@@ -243,12 +278,10 @@ function Navbar() {
 
               <Button
                 asChild
-                className="
-                  group px-4
-                  shadow-md shadow-teal-700/15
-                "
+                className="group px-4 shadow-md shadow-teal-700/15"
               >
                 <Link to="/signup">
+
                   Get Started
 
                   <ArrowUpRight
@@ -259,6 +292,7 @@ function Navbar() {
                       motion-safe:group-hover:-translate-y-0.5
                     "
                   />
+
                 </Link>
               </Button>
 
@@ -278,13 +312,11 @@ function Navbar() {
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-navigation"
               className="
-                flex size-10 shrink-0 items-center
-                justify-center rounded-xl
-                border border-border
-                text-foreground
-                transition-colors
-                hover:bg-accent
-                lg:hidden
+                flex size-10 shrink-0
+                items-center justify-center
+                rounded-xl border border-border
+                transition-colors hover:bg-accent
+                xl:hidden
               "
             >
               {mobileMenuOpen ? (
@@ -302,37 +334,79 @@ function Navbar() {
         <div
           id="mobile-navigation"
           hidden={!mobileMenuOpen}
-          className="lg:hidden"
+          className="max-h-[75dvh] overflow-y-auto xl:hidden"
         >
+
           <div className="animate-fade-in border-t border-border py-5">
 
             <div className="flex flex-col gap-2">
 
-              {navigation.map((item) => (
-                <NavLink
-                  key={item.path}
-                  to={item.path}
-                  end={item.path === '/'}
-                  onClick={closeMenu}
-                  className={({ isActive }) =>
-                    `flex items-center justify-between
-                     rounded-xl px-4 py-3.5
-                     text-sm font-semibold
-                     transition-colors duration-200
-                     ${
-                       isActive
-                         ? 'bg-accent text-accent-foreground'
-                         : 'text-muted-foreground hover:bg-muted hover:text-primary'
-                     }`
-                  }
-                >
-                  {item.name}
-                </NavLink>
-              ))}
+              {navigation.map((item) =>
+                item.isAI ? (
+
+                  <button
+                    key={item.name}
+                    type="button"
+                    onClick={handleAIChat}
+                    aria-haspopup="dialog"
+                    className="
+                      flex w-full items-center gap-3
+                      rounded-xl border border-teal-200
+                      bg-linear-to-r
+                      from-teal-50 to-cyan-50
+                      px-4 py-3.5
+                      text-sm font-bold text-teal-800
+                      transition-colors
+                      dark:border-teal-800
+                      dark:from-teal-950
+                      dark:to-cyan-950
+                      dark:text-teal-300
+                    "
+                  >
+
+                    <Sparkles
+                      size={19}
+                      aria-hidden="true"
+                    />
+
+                    AI Assistant
+
+                    <ArrowUpRight
+                      size={17}
+                      className="ml-auto"
+                      aria-hidden="true"
+                    />
+
+                  </button>
+
+                ) : (
+
+                  <NavLink
+                    key={item.path}
+                    to={item.path}
+                    end={item.path === '/'}
+                    onClick={closeMenu}
+                    className={({ isActive }) =>
+                      `flex items-center justify-between
+                       rounded-xl px-4 py-3.5
+                       text-sm font-semibold
+                       transition-colors duration-200
+                       ${
+                         isActive
+                           ? 'bg-accent text-accent-foreground'
+                           : 'text-muted-foreground hover:bg-muted hover:text-primary'
+                       }`
+                    }
+                  >
+                    {item.name}
+                  </NavLink>
+
+                )
+              )}
 
             </div>
 
-            {/* Mobile Authentication Buttons */}
+            {/* Mobile Authentication */}
 
             <div className="mt-5 grid grid-cols-2 gap-3 border-t border-border pt-5">
 
@@ -364,6 +438,7 @@ function Navbar() {
               </Button>
 
             </div>
+
           </div>
         </div>
 
@@ -371,5 +446,3 @@ function Navbar() {
     </header>
   )
 }
-
-export default Navbar

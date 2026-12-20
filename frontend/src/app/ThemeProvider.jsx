@@ -1,4 +1,9 @@
-import { useEffect, useLayoutEffect, useState } from 'react'
+import {
+  useEffect,
+  useLayoutEffect,
+  useState,
+} from 'react'
+
 import { ThemeContext } from '@/context/ThemeContext'
 
 const STORAGE_KEY = 'hcp-theme'
@@ -11,7 +16,7 @@ function getInitialTheme() {
       return savedTheme
     }
   } catch {
-    // The browser may restrict local storage.
+    // Browser storage may be unavailable.
   }
 
   return window.matchMedia('(prefers-color-scheme: dark)').matches
@@ -27,13 +32,40 @@ export default function ThemeProvider({ children }) {
   useLayoutEffect(() => {
     const root = document.documentElement
 
+    // Temporarily disable transitions during theme switching.
+    root.classList.add('theme-switching')
+
+    // Apply the selected theme.
     root.classList.toggle('dark', darkMode)
+
     root.style.colorScheme = theme
+
+    // Restore transitions after the new theme is rendered.
+    let secondFrame
+
+    const firstFrame = requestAnimationFrame(() => {
+      secondFrame = requestAnimationFrame(() => {
+        root.classList.remove('theme-switching')
+      })
+    })
+
+    return () => {
+      cancelAnimationFrame(firstFrame)
+
+      if (secondFrame !== undefined) {
+        cancelAnimationFrame(secondFrame)
+      }
+
+      root.classList.remove('theme-switching')
+    }
   }, [theme, darkMode])
 
   useEffect(() => {
     function handleStorageChange(event) {
-      if (event.key === STORAGE_KEY || event.key === null) {
+      if (
+        event.key === STORAGE_KEY ||
+        event.key === null
+      ) {
         setTheme(getInitialTheme())
       }
     }
@@ -41,7 +73,10 @@ export default function ThemeProvider({ children }) {
     window.addEventListener('storage', handleStorageChange)
 
     return () => {
-      window.removeEventListener('storage', handleStorageChange)
+      window.removeEventListener(
+        'storage',
+        handleStorageChange
+      )
     }
   }, [])
 
@@ -55,7 +90,7 @@ export default function ThemeProvider({ children }) {
     try {
       localStorage.setItem(STORAGE_KEY, newTheme)
     } catch {
-      // Theme switching still works without persistence.
+      // Theme switching works without persistence.
     }
   }
 

@@ -226,3 +226,33 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ==========================================
+   INSTANT GLOBAL THEME SWITCHING
+   ========================================== */
+
+html.theme-switching,
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition-property: none !important;
+  transition-duration: 0s !important;
+  transition-delay: 0s !important;
+}
+/* ========================================
+   MOBILE RENDERING OPTIMIZATION
+======================================== */
+
+@supports (content-visibility: auto) {
+  @media (max-width: 767px) {
+    main:has(> section#faq) > section:nth-of-type(n + 4) {
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto 900px;
+    }
+
+    main > section#faq {
+      content-visibility: auto;
+      contain-intrinsic-block-size: auto 1450px;
+    }
+  }
+}

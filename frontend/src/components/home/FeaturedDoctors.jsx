@@ -13,16 +13,40 @@ import {
 import { Button } from '@/components/ui/button'
 import { doctors } from '@/data/doctors'
 
-import doctorImage from '@/assets/images/featured-doctors.png'
+// Responsive doctor portraits
+
+import doctorOneSmall from '@/assets/images/doctors/doctor-1-350.webp'
+import doctorOneLarge from '@/assets/images/doctors/doctor-1-700.webp'
+
+import doctorTwoSmall from '@/assets/images/doctors/doctor-2-350.webp'
+import doctorTwoLarge from '@/assets/images/doctors/doctor-2-700.webp'
+
+import doctorThreeSmall from '@/assets/images/doctors/doctor-3-350.webp'
+import doctorThreeLarge from '@/assets/images/doctors/doctor-3-700.webp'
+
+// Featured doctors
 
 const featuredDoctors = doctors.filter((doctor) =>
   [1, 2, 3].includes(doctor.id)
 )
 
-const imagePositions = {
-  1: 'left center',
-  2: 'center center',
-  3: 'right center',
+// Doctor portrait configuration
+
+const doctorPortraits = {
+  1: {
+    small: doctorOneSmall,
+    large: doctorOneLarge,
+  },
+
+  2: {
+    small: doctorTwoSmall,
+    large: doctorTwoLarge,
+  },
+
+  3: {
+    small: doctorThreeSmall,
+    large: doctorThreeLarge,
+  },
 }
 
 const weekDays = [
@@ -35,23 +59,57 @@ const weekDays = [
   'Saturday',
 ]
 
+// Responsive doctor photo
+
 function DoctorPhoto({ doctor }) {
+  const portrait = doctorPortraits[doctor.id]
+
+  if (!portrait) {
+    return (
+      <div
+        className="
+          flex aspect-square w-full
+          items-center justify-center
+          bg-teal-50 text-teal-600
+          dark:bg-teal-950/40 dark:text-teal-400
+        "
+      >
+        <Stethoscope
+          className="size-16"
+          aria-hidden="true"
+        />
+      </div>
+    )
+  }
+
   return (
     <img
-      src={doctorImage}
+      src={portrait.large}
+      srcSet={`
+        ${portrait.small} 350w,
+        ${portrait.large} 700w
+      `}
+      sizes="
+        auto,
+        (max-width: 639px) 90vw,
+        (max-width: 1023px) 45vw,
+        380px
+      "
+      width={700}
+      height={700}
       alt={doctor.name}
       loading="lazy"
-      style={{
-        objectPosition: imagePositions[doctor.id],
-      }}
+      decoding="async"
       className="
-        aspect-square w-full object-cover
+        aspect-square w-full
+        object-cover object-center
         transition-transform duration-500
         motion-safe:group-hover:scale-105
       "
     />
   )
 }
+
 
 function DoctorProfile({ doctor }) {
   return (

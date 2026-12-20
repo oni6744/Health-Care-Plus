@@ -148,7 +148,6 @@ export default function MedicalDepartments({
               onClick={() =>
                 onSelectSpecialty(department.name)
               }
-              aria-label={`Find doctors in ${department.name}`}
               className="
                 health-card group
                 relative flex h-full

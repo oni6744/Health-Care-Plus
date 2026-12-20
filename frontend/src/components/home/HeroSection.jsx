@@ -7,7 +7,9 @@ import {
 } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
-import heroDoctor from '@/assets/images/hero-doctor.png'
+import heroDoctor from '@/assets/images/hero-doctor.webp'
+import heroDoctor480 from '@/assets/images/hero-doctor-480.webp'
+import heroDoctor768 from '@/assets/images/hero-doctor-768.webp'
 
 export default function HeroSection() {
   return (
@@ -163,6 +165,19 @@ export default function HeroSection() {
 
               <img
                 src={heroDoctor}
+srcSet={`
+  ${heroDoctor480} 480w,
+  ${heroDoctor768} 768w,
+  ${heroDoctor} 1100w
+`}
+sizes="
+  (max-width: 555px) 92vw,
+  (max-width: 1023px) 512px,
+  (max-width: 1279px) 45vw,
+  568px
+"
+width={1100}
+height={1375}
                 alt="A doctor wearing a stethoscope and holding a tablet"
                 fetchPriority="high"
                 className="aspect-4/5 w-full object-cover object-center sm:aspect-5/6"
