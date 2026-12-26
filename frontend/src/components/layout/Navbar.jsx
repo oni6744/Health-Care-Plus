@@ -280,7 +280,7 @@ export default function Navbar({ onOpenChat }) {
                 asChild
                 className="group px-4 shadow-md shadow-teal-700/15"
               >
-                <Link to="/signup">
+                <Link to="/register">
 
                   Get Started
 
@@ -429,7 +429,7 @@ export default function Navbar({ onOpenChat }) {
                 className="w-full px-3"
               >
                 <Link
-                  to="/signup"
+                  to="/register"
                   onClick={closeMenu}
                 >
                   Get Started

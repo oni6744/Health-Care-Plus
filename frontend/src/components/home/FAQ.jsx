@@ -76,7 +76,7 @@ const faqData = [
     category: 'Account',
     question: 'Why is email verification required?',
     answer:
-      'Email verification will help confirm ownership of your email address. A one-time verification code is planned for registration and first-time login.',
+      'Email verification will help confirm ownership of your email address during registration. First-time login verification is not part of the current sign-in flow.',
   },
   {
     id: 9,
